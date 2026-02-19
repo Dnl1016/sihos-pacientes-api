@@ -1,0 +1,186 @@
+/**
+ * SIJOS Pacientes - Estilos Personalizados
+ * 
+ * Organización:
+ * 1. Variables CSS (Custom Properties)
+ * 2. Componentes base
+ * 3. Cards y contenedores
+ * 4. Tablas
+ * 5. Sistema de notificaciones (Toast)
+ * 6. Utilidades
+ */
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   1. VARIABLES CSS
+   Colores y valores reutilizables en toda la aplicación
+═══════════════════════════════════════════════════════════════════════════ */
+:root {
+  /* Sombras */
+  --shadow-soft: 0 8px 24px rgba(16, 24, 40, 0.08);
+  --shadow-medium: 0 4px 12px rgba(16, 24, 40, 0.12);
+  
+  /* Colores de estado */
+  --color-success: #198754;
+  --color-danger: #dc3545;
+  --color-info: #0dcaf0;
+  --color-warning: #ffc107;
+  
+  /* Colores de texto */
+  --text-muted: rgba(0, 0, 0, 0.72);
+  
+  /* Bordes */
+  --border-light: rgba(0, 0, 0, 0.08);
+  
+  /* Bordes redondeados */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   2. COMPONENTES BASE
+   Estilos generales aplicados a elementos HTML
+═══════════════════════════════════════════════════════════════════════════ */
+
+/* Código: seleccionar todo con un click */
+code {
+  user-select: all;
+  cursor: pointer;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   3. CARDS Y CONTENEDORES
+   Tarjetas con sombra suave personalizada
+═══════════════════════════════════════════════════════════════════════════ */
+.card.shadow-sm {
+  box-shadow: var(--shadow-soft) !important;
+  border-radius: var(--radius-md);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   4. TABLAS
+   Alineación vertical de celdas
+═══════════════════════════════════════════════════════════════════════════ */
+.table td,
+.table th {
+  vertical-align: middle;
+}
+
+/* Hover en filas de la tabla */
+.table tbody tr:hover {
+  background-color: rgba(0, 0, 0, 0.02);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   5. SISTEMA DE NOTIFICACIONES (Toast)
+   Mensajes flotantes en esquina superior derecha
+═══════════════════════════════════════════════════════════════════════════ */
+
+/* Contenedor de toasts */
+.toast-area {
+  position: fixed;
+  top: 0.75rem;
+  right: 0.75rem;
+  z-index: 1080;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  max-width: min(480px, calc(100vw - 1.5rem));
+  pointer-events: none;
+}
+
+/* Mensaje toast individual */
+.toast-msg {
+  background: #fff;
+  border: 1px solid var(--border-light);
+  border-left-width: 4px;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-soft);
+  padding: 0.75rem 0.9rem;
+  pointer-events: auto;
+  animation: slideIn 0.3s ease-out;
+}
+
+/* Animación de entrada */
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Título del toast */
+.toast-msg .toast-title {
+  font-weight: 700;
+  margin: 0 0 0.15rem 0;
+  font-size: 0.95rem;
+}
+
+/* Cuerpo del toast */
+.toast-msg .toast-body {
+  margin: 0;
+  color: var(--text-muted);
+  white-space: pre-line;
+  font-size: 0.9rem;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────
+   Variantes de color para toasts
+───────────────────────────────────────────────────────────────────────── */
+.toast-success {
+  border-left-color: var(--color-success);
+}
+
+.toast-success .toast-title {
+  color: var(--color-success);
+}
+
+.toast-danger {
+  border-left-color: var(--color-danger);
+}
+
+.toast-danger .toast-title {
+  color: var(--color-danger);
+}
+
+.toast-info {
+  border-left-color: var(--color-info);
+}
+
+.toast-info .toast-title {
+  color: var(--color-info);
+}
+
+.toast-warning {
+  border-left-color: var(--color-warning);
+}
+
+.toast-warning .toast-title {
+  color: var(--color-warning);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   6. UTILIDADES
+   Clases auxiliares para casos específicos
+═══════════════════════════════════════════════════════════════════════════ */
+
+/* Campo inválido con feedback visual */
+.form-control.is-invalid,
+.form-select.is-invalid {
+  border-color: var(--color-danger);
+  box-shadow: 0 0 0 0.2rem rgba(220, 53, 69, 0.15);
+}
+
+/* Transición suave para estados de botones */
+.btn {
+  transition: all 0.2s ease-in-out;
+}
+
+/* Estado de carga para botones */
+.btn:disabled {
+  cursor: wait;
+}

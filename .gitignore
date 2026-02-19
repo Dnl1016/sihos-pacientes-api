@@ -1,0 +1,30 @@
+# Dependencias
+/vendor/
+
+# Variables de entorno (contiene credenciales)
+.env
+
+# Archivos de sistema
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Composer
+composer.phar
+composer.lock
+
+# PHPUnit
+.phpunit.result.cache
+.phpunit.cache/
+
+# Logs
+*.log
+
+# Archivos temporales
+*.tmp
+*.temp
