@@ -25,7 +25,7 @@ final class AppConfig
         $db = new DbConfig(
             host: (string)(getenv('DB_HOST') ?: '127.0.0.1'),
             port: (int)(getenv('DB_PORT') ?: 3306),
-            name: (string)(getenv('DB_NAME') ?: 'sijos_prueba'),
+            name: (string)(getenv('DB_NAME') ?: 'sihos_prueba'),
             user: (string)(getenv('DB_USER') ?: 'root'),
             password: (string)(getenv('DB_PASSWORD') ?: ''),
         );

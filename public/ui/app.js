@@ -1,7 +1,7 @@
 /* global window, document, fetch */
 
 /**
- * SIJOS Pacientes - Frontend JavaScript
+ * SIHOS Pacientes - Frontend JavaScript
  * 
  * Arquitectura:
  * - Estado centralizado en objeto 'state'
@@ -14,8 +14,8 @@
 // CONFIGURACIÓN
 // ═══════════════════════════════════════════════════════════════════════════
 const API_BASE = ''; // Mismo origen (same-origin)
-const TOKEN_KEY = 'sijos.jwt'; // Clave para guardar JWT en localStorage
-const PAGE_SIZE_KEY = 'sijos.pageSize'; // Clave para preferencia de paginación
+const TOKEN_KEY = 'sihos.jwt'; // Clave para guardar JWT en localStorage
+const PAGE_SIZE_KEY = 'sihos.pageSize'; // Clave para preferencia de paginación
 
 /**
  * Estado global de la aplicación.

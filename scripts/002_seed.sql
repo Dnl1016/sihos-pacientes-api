@@ -33,7 +33,7 @@ INSERT INTO genero (id, nombre) VALUES
   (2, 'Femenino');
 
 INSERT INTO users (id, email, nombre, password, role) VALUES
-  (1, 'admin@sijos.local', 'Administrador', '1234567890', 'admin');
+  (1, 'admin@sihos.local', 'Administrador', '1234567890', 'admin');
 
 INSERT INTO paciente (
   id, tipo_documento_id, numero_documento,

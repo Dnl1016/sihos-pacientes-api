@@ -29,11 +29,11 @@ final class AuthServiceTest extends TestCase
      */
     public function testLoginSuccessWithValidCredentials(): void
     {
-        $result = $this->auth->login('admin@sijos.local', '1234567890');
+        $result = $this->auth->login('admin@sihos.local', '1234567890');
 
         self::assertArrayHasKey('token', $result);
         self::assertArrayHasKey('user', $result);
-        self::assertSame('admin@sijos.local', $result['user']['email']);
+        self::assertSame('admin@sihos.local', $result['user']['email']);
         self::assertSame('Administrador', $result['user']['nombre']);
         self::assertSame('admin', $result['user']['role']);
         
@@ -73,7 +73,7 @@ final class AuthServiceTest extends TestCase
         $this->expectException(\InvalidArgumentException::class);
         $this->expectExceptionMessage('Password requerido');
         
-        $this->auth->login('admin@sijos.local', '');
+        $this->auth->login('admin@sihos.local', '');
     }
 
     /**
@@ -95,7 +95,7 @@ final class AuthServiceTest extends TestCase
         $this->expectException(\InvalidArgumentException::class);
         $this->expectExceptionMessage('Credenciales inválidas');
         
-        $this->auth->login('admin@sijos.local', 'contraseña-incorrecta');
+        $this->auth->login('admin@sihos.local', 'contraseña-incorrecta');
     }
 }
 
@@ -107,10 +107,10 @@ final class FakeUserStore implements UserStore
 {
     public function findByEmail(string $email): ?array
     {
-        if ($email === 'admin@sijos.local') {
+        if ($email === 'admin@sihos.local') {
             return [
                 'id' => 1,
-                'email' => 'admin@sijos.local',
+                'email' => 'admin@sihos.local',
                 'nombre' => 'Administrador',
                 'password' => '1234567890',
                 'role' => 'admin',

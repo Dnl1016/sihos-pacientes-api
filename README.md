@@ -45,7 +45,7 @@ Auth:
 - `POST /auth/login` (email + password) → retorna JWT
 
 Credenciales seed:
-- email: `admin@sijos.local`
+- email: `admin@sihos.local`
 - password: `1234567890`
 
 Pacientes (requiere `Authorization: Bearer <token>`):

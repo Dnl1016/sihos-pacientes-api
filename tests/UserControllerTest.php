@@ -36,7 +36,7 @@ final class UserControllerTest extends TestCase
             path: '/auth/login',
             headers: ['content-type' => 'application/json'],
             query: [],
-            json: ['email' => 'admin@sijos.local', 'password' => '1234567890']
+            json: ['email' => 'admin@sihos.local', 'password' => '1234567890']
         );
 
         $result = $this->controller->login($request, []);
@@ -44,7 +44,7 @@ final class UserControllerTest extends TestCase
         self::assertSame(200, $result['status']);
         self::assertArrayHasKey('token', $result['body']);
         self::assertArrayHasKey('user', $result['body']);
-        self::assertSame('admin@sijos.local', $result['body']['user']['email']);
+        self::assertSame('admin@sihos.local', $result['body']['user']['email']);
     }
 
     /**
@@ -107,10 +107,10 @@ final class MockUserStore implements UserStore
 {
     public function findByEmail(string $email): ?array
     {
-        if ($email === 'admin@sijos.local') {
+        if ($email === 'admin@sihos.local') {
             return [
                 'id' => 1,
-                'email' => 'admin@sijos.local',
+                'email' => 'admin@sihos.local',
                 'nombre' => 'Administrador',
                 'password' => '1234567890',
                 'role' => 'admin',
